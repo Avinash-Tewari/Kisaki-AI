@@ -1,69 +1,258 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
+import React, { useMemo, useRef, useState } from "react";
+import { ApiSettingsModal } from "@/components/ApiSettingsModal";
+import { FinalReportStage } from "@/components/FinalReportStage";
+import { HeaderBar } from "@/components/HeaderBar";
+import { InterviewRoomStage } from "@/components/InterviewRoomStage";
+import { ResumeIntakeStage } from "@/components/ResumeIntakeStage";
+import {
+  AcousticWebGLScene,
+  type LiveAudioBands,
+} from "@/components/webgl/AcousticWebGLScene";
+import { useVoiceInterview } from "@/hooks/useVoiceInterview";
+import type {
+  AcousticOrbState,
+  ApiKeysConfig,
+  EngineProvider,
+  FinalReport,
+  InterviewQuestion,
+  InterviewStage,
+  InterviewTurn,
+  ResumeProfile,
+} from "@/types/interview";
+
+export default function HomePage() {
+  const audioBandsRef = useRef<LiveAudioBands>({
+    level: 0,
+    bass: 0,
+    treble: 0,
+  });
+
+  const [stage, setStage] = useState<InterviewStage>("intake");
+  const [apiConfig, setApiConfig] = useState<ApiKeysConfig>({
+    provider: "auto",
+  });
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const [providerUsed, setProviderUsed] =
+    useState<EngineProvider>("local-adaptive");
+
+  const [resumeText, setResumeText] = useState("");
+  const [profile, setProfile] = useState<ResumeProfile | null>(null);
+  const [currentQuestion, setCurrentQuestion] =
+    useState<InterviewQuestion | null>(null);
+  const [completedTurns, setCompletedTurns] = useState<InterviewTurn[]>([]);
+  const [finalReport, setFinalReport] = useState<FinalReport | null>(null);
+
+  const [isStarting, setIsStarting] = useState(false);
+  const [startError, setStartError] = useState<string | null>(null);
+  const [isSubmittingAnswer, setIsSubmittingAnswer] = useState(false);
+  const [answerError, setAnswerError] = useState<string | null>(null);
+
+  const voice = useVoiceInterview(audioBandsRef);
+
+  const orbState: AcousticOrbState = useMemo(() => {
+    if (stage === "report") return "completed";
+    if (isStarting || isSubmittingAnswer) return "analyzing";
+    if (voice.isListening) return "listening";
+    if (voice.isAiSpeaking) return "ai_speaking";
+    return "idle";
+  }, [
+    stage,
+    isStarting,
+    isSubmittingAnswer,
+    voice.isListening,
+    voice.isAiSpeaking,
+  ]);
+
+  const sceneVariant =
+    stage === "intake" ? "hero" : stage === "interview" ? "stage" : "ambient";
+
+  const handleStartInterview = async (
+    rawResume: string,
+    targetRole: string
+  ) => {
+    setStartError(null);
+    setIsStarting(true);
+
+    try {
+      const res = await fetch("/api/interview/start", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          resumeText: rawResume,
+          targetRole,
+          apiConfig,
+        }),
+      });
+
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.error || "Failed to start interview.");
+      }
+
+      setResumeText(rawResume);
+      setProfile(data.profile);
+      setCurrentQuestion(data.firstQuestion);
+      setCompletedTurns([]);
+      setFinalReport(null);
+      setProviderUsed(data.providerUsed);
+      voice.resetTranscript();
+      setStage("interview");
+
+      // Speak Question 1 aloud
+      voice.speakQuestion(data.firstQuestion.prompt);
+    } catch (err) {
+      setStartError(
+        err instanceof Error ? err.message : "Could not initialize interview."
+      );
+    } finally {
+      setIsStarting(false);
+    }
+  };
+
+  const handleSubmitAnswer = async (
+    spokenText: string,
+    isVoiceInput: boolean
+  ) => {
+    if (!profile || !currentQuestion) return;
+
+    setAnswerError(null);
+    setIsSubmittingAnswer(true);
+    voice.stopTts();
+
+    try {
+      const telemetry = voice.buildCurrentTelemetry(spokenText, isVoiceInput);
+
+      const res = await fetch("/api/interview/answer", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          resumeText,
+          profile,
+          previousTurns: completedTurns,
+          currentQuestion,
+          spokenAnswer: spokenText,
+          telemetry,
+          apiConfig,
+        }),
+      });
+
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.error || "Failed to evaluate spoken answer.");
+      }
+
+      const nextTurns = [...completedTurns, data.completedTurn as InterviewTurn];
+      setCompletedTurns(nextTurns);
+      setProviderUsed(data.providerUsed);
+      voice.resetTranscript();
+
+      if (data.finalReport) {
+        setFinalReport(data.finalReport);
+        setCurrentQuestion(null);
+        setStage("report");
+      } else if (data.nextQuestion) {
+        setCurrentQuestion(data.nextQuestion);
+        voice.speakQuestion(data.nextQuestion.prompt);
+      }
+    } catch (err) {
+      setAnswerError(
+        err instanceof Error ? err.message : "Unable to submit response."
+      );
+    } finally {
+      setIsSubmittingAnswer(false);
+    }
+  };
+
+  const handleReset = () => {
+    voice.stopListening();
+    voice.stopTts();
+    voice.resetTranscript();
+    setStage("intake");
+    setProfile(null);
+    setCurrentQuestion(null);
+    setCompletedTurns([]);
+    setFinalReport(null);
+    setStartError(null);
+    setAnswerError(null);
+  };
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <div className="relative flex min-h-dvh flex-col bg-[#060709] bg-pixel-grid">
+      {/* Subtle Lime & Lilac atmosphere behind WebGL Point Bust */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 z-0 bg-[radial-gradient(circle_at_50%_40%,rgba(200,255,61,0.08),transparent_48%),radial-gradient(circle_at_75%_70%,rgba(196,181,253,0.10),transparent_52%)]"
+      />
+
+      {/* Animated WebGL Acoustic Core & Particle Constellation */}
+      <AcousticWebGLScene
+        orbState={orbState}
+        audioBandsRef={audioBandsRef}
+        variant={sceneVariant}
+      />
+
+      <HeaderBar
+        stage={stage}
+        currentQuestionNumber={currentQuestion?.index ?? 1}
+        providerUsed={providerUsed}
+        ttsMuted={voice.ttsMuted}
+        onToggleMute={() => {
+          const nextMuted = !voice.ttsMuted;
+          voice.setTtsMuted(nextMuted);
+          if (nextMuted) voice.stopTts();
+        }}
+        onOpenSettings={() => setSettingsOpen(true)}
+        onReset={handleReset}
+      />
+
+      {stage === "intake" && (
+        <ResumeIntakeStage
+          onStartInterview={handleStartInterview}
+          isLoading={isStarting}
+          error={startError}
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+      )}
+
+      {stage === "interview" && profile && currentQuestion && (
+        <InterviewRoomStage
+          profile={profile}
+          currentQuestion={currentQuestion}
+          completedTurns={completedTurns}
+          orbState={orbState}
+          isSubmitting={isSubmittingAnswer}
+          submitError={answerError}
+          speechSupported={voice.speechSupported}
+          isListening={voice.isListening}
+          isAiSpeaking={voice.isAiSpeaking}
+          micError={voice.micError}
+          finalTranscript={voice.finalTranscript}
+          interimTranscript={voice.interimTranscript}
+          elapsedSeconds={voice.elapsedSeconds}
+          waveformBars={voice.waveformBars}
+          onSetFinalTranscript={voice.setFinalTranscript}
+          onStartListening={voice.startListening}
+          onStopListening={voice.stopListening}
+          onReplayQuestion={() => voice.speakQuestion(currentQuestion.prompt)}
+          onSubmitAnswer={handleSubmitAnswer}
+        />
+      )}
+
+      {stage === "report" && profile && finalReport && (
+        <FinalReportStage
+          profile={profile}
+          report={finalReport}
+          onStartNew={handleReset}
+        />
+      )}
+
+      <ApiSettingsModal
+        open={settingsOpen}
+        config={apiConfig}
+        onClose={() => setSettingsOpen(false)}
+        onSave={(next) => setApiConfig(next)}
+      />
     </div>
   );
 }
