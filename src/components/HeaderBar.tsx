@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import {
-  Command,
+  ArrowRight,
   Cpu,
   RotateCcw,
   Settings2,
@@ -40,164 +40,215 @@ export function HeaderBar({
   onOpenSettings,
   onReset,
 }: HeaderBarProps) {
-  const [clockText, setClockText] = useState<string>("--:--:--");
   const [menuOpen, setMenuOpen] = useState(false);
+  const [overHero, setOverHero] = useState(true);
 
   useEffect(() => {
-    const update = () => {
-      const now = new Date();
-      setClockText(
-        now.toLocaleTimeString([], {
-          hour: "2-digit",
-          minute: "2-digit",
-          second: "2-digit",
-          hour12: false,
-        })
-      );
+    const checkScroll = () => {
+      if (stage !== "intake") {
+        setOverHero(false);
+        return;
+      }
+      setOverHero(window.scrollY < window.innerHeight * 0.72);
     };
-    update();
-    const id = setInterval(update, 1000);
-    return () => clearInterval(id);
-  }, []);
+    checkScroll();
+    window.addEventListener("scroll", checkScroll, { passive: true });
+    return () => window.removeEventListener("scroll", checkScroll);
+  }, [stage]);
 
-  // Keyboard shortcuts (M: mute, E: engine settings, ?: toggle shortcut menu)
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       const tag = (e.target as HTMLElement | null)?.tagName;
       if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
 
-      if (e.key === "?" || (e.key.toLowerCase() === "k" && (e.metaKey || e.ctrlKey))) {
+      if (
+        e.key === "?" ||
+        (e.key.toLowerCase() === "k" && (e.metaKey || e.ctrlKey))
+      ) {
         e.preventDefault();
         setMenuOpen((prev) => !prev);
       } else if (e.key.toLowerCase() === "m") {
         onToggleMute();
       } else if (e.key.toLowerCase() === "e") {
         onOpenSettings();
+      } else if (e.key === "Escape") {
+        setMenuOpen(false);
       }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [onOpenSettings, onToggleMute]);
 
+  const scrollToIntake = () => {
+    const el = document.getElementById("resume-intake");
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
+  const textPrimary = overHero ? "text-[#FAF4E8]" : "text-[#1C1510]";
+  const textSecondary = overHero ? "text-[#EADCCB]" : "text-[#5A493C]";
+  const headerSurface = overHero
+    ? "bg-gradient-to-b from-[#1C1510]/45 via-[#1C1510]/15 to-transparent"
+    : "border-b border-[#1C1510]/10 bg-[#F6F0E6]/90 backdrop-blur-xl";
+
   return (
-    <header className="sticky top-3 z-30 mx-auto w-full max-w-6xl px-3 sm:px-6">
-      <div className="relative flex items-center justify-between gap-2 rounded-full border border-white/15 bg-[#0a0c10]/80 px-3.5 py-2 shadow-[0_12px_40px_rgba(0,0,0,0.65)] backdrop-blur-2xl sm:px-5">
-        {/* Left: Pixel Brand + Live Clock */}
-        <div className="flex items-center gap-3">
-          <div className="flex items-center gap-2">
-            <span className="h-2.5 w-2.5 rounded-[2px] bg-[#c8ff3d] shadow-[0_0_10px_#c8ff3d]" />
-            <span className="font-pixel text-sm font-bold tracking-wider text-white sm:text-base">
+    <header
+      className={`fixed top-0 left-0 right-0 z-40 transition-colors duration-300 ${headerSurface}`}
+    >
+      <div className="mx-auto flex w-full max-w-[1440px] items-start justify-between px-5 py-4 sm:px-9 sm:py-5">
+        {/* Top-Left Stacked Editorial Lockup matching reference ("STUDIO / VISIT / VOL. 04") */}
+        <div className="flex items-center gap-4">
+          <button
+            type="button"
+            onClick={() => {
+              if (stage === "intake") {
+                window.scrollTo({ top: 0, behavior: "smooth" });
+              } else {
+                onReset();
+              }
+            }}
+            className="group cursor-pointer text-left leading-[1.2] tracking-[0.22em] uppercase transition-opacity hover:opacity-80"
+          >
+            <span
+              className={`block text-[11px] font-semibold ${textPrimary}`}
+            >
               AETHER
             </span>
-          </div>
+            <span
+              className={`block text-[11px] font-semibold ${textPrimary}`}
+            >
+              STUDIO
+            </span>
+            <span
+              className={`block font-mono-tabular text-[10px] font-medium ${textSecondary}`}
+            >
+              VOL. 04
+            </span>
+          </button>
 
-          <span className="hidden h-4 w-px bg-white/15 sm:inline-block" />
-
-          <div className="hidden items-center gap-1.5 font-mono-tabular text-[11px] text-zinc-400 sm:flex">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#c4b5fd]" />
-            <span>{clockText}</span>
-          </div>
-        </div>
-
-        {/* Center: Live Interview Counter or Engine Pill */}
-        <div className="flex items-center gap-2">
-          {stage === "interview" ? (
-            <div className="flex items-center gap-2 rounded-full border border-[#c8ff3d]/40 bg-[#c8ff3d]/10 px-3 py-1 font-mono-tabular text-xs font-semibold text-[#c8ff3d]">
-              <span className="h-1.5 w-1.5 rounded-[1px] bg-[#c8ff3d] animate-pulse" />
+          {stage === "interview" && (
+            <div className="ml-2 inline-flex items-center gap-2 rounded-full border border-[#B8863B]/45 bg-[#FAF6EE] px-3.5 py-1.5 font-mono-tabular text-xs font-semibold text-[#1C1510] shadow-sm">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#8B4425] animate-pulse" />
               <span>
                 Q {String(currentQuestionNumber).padStart(2, "0")} /{" "}
                 {MAX_INTERVIEW_QUESTIONS}
               </span>
             </div>
-          ) : (
-            <div className="hidden items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1 font-mono-tabular text-[11px] text-zinc-300 md:flex">
-              <Cpu className="h-3 w-3 text-[#c4b5fd]" />
-              <span>{PROVIDER_LABELS[providerUsed]}</span>
-            </div>
           )}
         </div>
 
-        {/* Right: Pill Controls & Keyboard Menu */}
-        <div className="flex items-center gap-1.5">
+        {/* Top-Right Minimalist Editorial Links ("INDEX", "ENGINE", "VOICE", "NEXT ->") */}
+        <nav
+          aria-label="Primary studio navigation"
+          className="relative flex items-center gap-2 sm:gap-5"
+        >
           <button
             type="button"
-            onClick={onToggleMute}
-            aria-label={ttsMuted ? "Unmute AI voice" : "Mute AI voice"}
-            title="Toggle AI voice (M)"
-            className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-white/10 bg-white/5 text-zinc-300 transition hover:border-[#c4b5fd]/50 hover:text-white"
+            onClick={() => setMenuOpen((v) => !v)}
+            aria-expanded={menuOpen}
+            className={`inline-flex min-h-[44px] cursor-pointer items-center px-2 text-[11px] font-medium uppercase tracking-[0.22em] transition-opacity hover:opacity-70 ${textPrimary}`}
           >
-            {ttsMuted ? (
-              <VolumeX className="h-3.5 w-3.5 text-rose-400" />
-            ) : (
-              <Volume2 className="h-3.5 w-3.5 text-[#c8ff3d]" />
-            )}
+            INDEX
           </button>
 
           <button
             type="button"
             onClick={onOpenSettings}
             aria-label="Engine settings"
-            title="Engine Settings (E)"
-            className="flex h-8 cursor-pointer items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 font-mono-tabular text-[11px] text-zinc-300 transition hover:border-[#c8ff3d]/50 hover:text-white"
+            title={`AI Engine: ${PROVIDER_LABELS[providerUsed]} (E)`}
+            className={`inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 px-2 text-[11px] font-medium uppercase tracking-[0.22em] transition-opacity hover:opacity-70 ${textPrimary}`}
           >
-            <Settings2 className="h-3.5 w-3.5 text-[#c4b5fd]" />
+            <Settings2 className="h-3.5 w-3.5 opacity-80" />
             <span className="hidden sm:inline">ENGINE</span>
           </button>
 
           <button
             type="button"
-            onClick={() => setMenuOpen((v) => !v)}
-            aria-label="Keyboard shortcuts menu"
-            title="Keyboard shortcuts (?)"
-            className="flex h-8 cursor-pointer items-center gap-1 rounded-full border border-white/10 bg-white/5 px-2.5 font-mono-tabular text-[11px] text-zinc-300 transition hover:border-[#c4b5fd]/50 hover:text-white"
+            onClick={onToggleMute}
+            aria-label={ttsMuted ? "Unmute AI voice" : "Mute AI voice"}
+            title="Toggle AI voice (M)"
+            className={`inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 px-2 text-[11px] font-medium uppercase tracking-[0.22em] transition-opacity hover:opacity-70 ${textPrimary}`}
           >
-            <Command className="h-3 w-3 text-[#c8ff3d]" />
-            <span className="hidden md:inline">K</span>
+            {ttsMuted ? (
+              <VolumeX className="h-3.5 w-3.5 text-[#8B4425]" />
+            ) : (
+              <Volume2 className="h-3.5 w-3.5 opacity-85" />
+            )}
+            <span className="hidden md:inline">
+              {ttsMuted ? "MUTED" : "VOICE"}
+            </span>
           </button>
 
-          {stage !== "intake" && (
+          {stage === "intake" ? (
+            <button
+              type="button"
+              onClick={scrollToIntake}
+              className={`inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 px-2 text-[11px] font-semibold uppercase tracking-[0.22em] transition-opacity hover:opacity-70 ${textPrimary}`}
+            >
+              <span>NEXT</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </button>
+          ) : (
             <button
               type="button"
               onClick={onReset}
               aria-label="Restart interview"
-              title="Start new session"
-              className="flex h-8 cursor-pointer items-center gap-1 rounded-full border border-white/10 bg-white/5 px-2.5 font-mono-tabular text-[11px] text-zinc-300 transition hover:border-rose-400/50 hover:text-rose-200"
+              className={`inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 px-2 text-[11px] font-semibold uppercase tracking-[0.22em] transition-opacity hover:opacity-70 ${textPrimary}`}
             >
-              <RotateCcw className="h-3 w-3" />
+              <RotateCcw className="h-3.5 w-3.5" />
               <span className="hidden sm:inline">RESET</span>
             </button>
           )}
-        </div>
 
-        {/* Keyboard Shortcut Dropdown */}
-        {menuOpen && (
-          <div className="absolute right-3 top-12 z-40 w-64 rounded-2xl border border-white/15 bg-[#0a0c10]/95 p-3.5 shadow-2xl backdrop-blur-2xl">
-            <div className="mb-2 flex items-center justify-between font-mono-tabular text-[11px] text-zinc-400">
-              <span>STUDIO SHORTCUTS</span>
-              <span className="text-[#c8ff3d]">10-Q CAP</span>
+          {/* Editorial Index & Shortcuts Popover */}
+          {menuOpen && (
+            <div className="absolute right-0 top-12 z-50 w-72 rounded-2xl border border-[#1C1510]/15 bg-[#FAF6EE]/95 p-4 text-[#1C1510] shadow-[0_20px_50px_rgba(28,21,16,0.22)] backdrop-blur-xl">
+              <div className="mb-3 flex items-center justify-between border-b border-[#1C1510]/10 pb-2 font-mono-tabular text-[10px] uppercase tracking-[0.2em] text-[#5A493C]">
+                <span>STUDIO INDEX</span>
+                <span className="inline-flex items-center gap-1 text-[#8B4425]">
+                  <Cpu className="h-3 w-3" />
+                  {PROVIDER_LABELS[providerUsed]}
+                </span>
+              </div>
+
+              <ul className="space-y-2.5 text-xs">
+                <li className="flex items-center justify-between">
+                  <span className="text-[#5A493C]">Toggle AI Voice</span>
+                  <kbd className="rounded border border-[#1C1510]/15 bg-[#EDE3D2] px-2 py-0.5 font-mono-tabular text-[10px] font-semibold text-[#1C1510]">
+                    M
+                  </kbd>
+                </li>
+                <li className="flex items-center justify-between">
+                  <span className="text-[#5A493C]">Engine Settings</span>
+                  <kbd className="rounded border border-[#1C1510]/15 bg-[#EDE3D2] px-2 py-0.5 font-mono-tabular text-[10px] font-semibold text-[#1C1510]">
+                    E
+                  </kbd>
+                </li>
+                <li className="flex items-center justify-between">
+                  <span className="text-[#5A493C]">Toggle This Index</span>
+                  <kbd className="rounded border border-[#1C1510]/15 bg-[#EDE3D2] px-2 py-0.5 font-mono-tabular text-[10px] font-semibold text-[#1C1510]">
+                    ⌘K / ?
+                  </kbd>
+                </li>
+              </ul>
+
+              {stage === "intake" && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMenuOpen(false);
+                    scrollToIntake();
+                  }}
+                  className="mt-3.5 flex min-h-[40px] w-full cursor-pointer items-center justify-between rounded-xl border border-[#B8863B]/40 bg-[#F6F0E6] px-3 py-2 font-mono-tabular text-[11px] font-semibold uppercase tracking-wider text-[#1C1510] transition hover:bg-[#EDE3D2]"
+                >
+                  <span>Go to Resume Intake</span>
+                  <ArrowRight className="h-3.5 w-3.5 text-[#8B4425]" />
+                </button>
+              )}
             </div>
-            <ul className="space-y-2 text-xs text-zinc-300">
-              <li className="flex items-center justify-between">
-                <span>Toggle AI Voice</span>
-                <kbd className="rounded border border-white/15 bg-white/5 px-1.5 py-0.5 font-mono-tabular text-[10px] text-[#c8ff3d]">
-                  M
-                </kbd>
-              </li>
-              <li className="flex items-center justify-between">
-                <span>Engine Settings</span>
-                <kbd className="rounded border border-white/15 bg-white/5 px-1.5 py-0.5 font-mono-tabular text-[10px] text-[#c4b5fd]">
-                  E
-                </kbd>
-              </li>
-              <li className="flex items-center justify-between">
-                <span>This Menu</span>
-                <kbd className="rounded border border-white/15 bg-white/5 px-1.5 py-0.5 font-mono-tabular text-[10px] text-zinc-200">
-                  ⌘K / ?
-                </kbd>
-              </li>
-            </ul>
-          </div>
-        )}
+          )}
+        </nav>
       </div>
     </header>
   );

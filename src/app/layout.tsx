@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
 import {
+  Cormorant_Garamond,
   JetBrains_Mono,
-  Pixelify_Sans,
   Plus_Jakarta_Sans,
 } from "next/font/google";
 import "./globals.css";
 
-const pixelifySans = Pixelify_Sans({
-  variable: "--font-pixel",
+const cormorantGaramond = Cormorant_Garamond({
+  variable: "--font-serif",
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
 });
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -25,9 +26,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "AetherInterview — Point-Bust WebGL AI Voice Interviewer",
+  title: "Aether Studio — Classical AI Voice Interview Platform",
   description:
-    "High-level, resume-grounded 10-question adaptive AI voice interview platform featuring a sculpted WebGL Point-Bust scene and speech delivery evaluation.",
+    "Resume-grounded 10-question adaptive AI voice interview platform featuring a classical sculpted WebGL bust, Renaissance editorial aesthetic, and speech delivery evaluation.",
 };
 
 export default function RootLayout({
@@ -38,9 +39,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${pixelifySans.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable} dark h-full antialiased`}
+      className={`${cormorantGaramond.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full bg-[#060709] text-slate-100 font-sans selection:bg-[#c8ff3d]/30 selection:text-[#c8ff3d]">
+      <body className="min-h-full bg-[#f6f0e6] text-[#1c1510] font-sans selection:bg-[#b8863b]/25 selection:text-[#1c1510]">
         {children}
       </body>
     </html>

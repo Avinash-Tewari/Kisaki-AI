@@ -32,25 +32,25 @@ export function ApiSettingsModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-md"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#1C1510]/55 p-4 backdrop-blur-md"
       role="dialog"
       aria-modal="true"
       aria-labelledby="engine-modal-title"
     >
-      <div className="w-full max-w-md rounded-3xl border border-white/15 bg-[#0a0c10]/95 p-6 shadow-2xl">
-        <div className="flex items-start justify-between gap-4">
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#c8ff3d]/35 bg-[#c8ff3d]/10 text-[#c8ff3d]">
+      <div className="w-full max-w-md rounded-3xl border border-[#1C1510]/15 bg-[#FAF6EE] p-6 text-[#1C1510] shadow-[0_28px_80px_rgba(28,21,16,0.32)]">
+        <div className="flex items-start justify-between gap-4 border-b border-[#1C1510]/10 pb-4">
+          <div className="flex items-center gap-3">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#B8863B]/40 bg-[#F6F0E6] text-[#8B4425]">
               <KeyRound className="h-4 w-4" />
             </div>
             <div>
               <h2
                 id="engine-modal-title"
-                className="font-pixel text-lg font-bold tracking-wide text-white"
+                className="font-editorial text-2xl font-semibold text-[#1C1510]"
               >
-                AI REASONING ENGINE
+                AI Reasoning Engine
               </h2>
-              <p className="text-xs text-zinc-400">
+              <p className="text-xs text-[#5A493C]">
                 Runs locally out-of-the-box or with Gemini / OpenAI
               </p>
             </div>
@@ -59,7 +59,7 @@ export function ApiSettingsModal({
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="cursor-pointer rounded-full p-1.5 text-zinc-400 transition hover:bg-white/10 hover:text-white"
+            className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full text-[#5A493C] transition hover:bg-[#EDE3D2] hover:text-[#1C1510]"
           >
             <X className="h-4 w-4" />
           </button>
@@ -69,7 +69,7 @@ export function ApiSettingsModal({
           <div>
             <label
               htmlFor="provider-select"
-              className="mb-1.5 block font-mono-tabular text-[11px] uppercase tracking-wider text-zinc-400"
+              className="mb-1.5 block font-mono-tabular text-[11px] font-semibold uppercase tracking-wider text-[#5A493C]"
             >
               Provider
             </label>
@@ -79,7 +79,7 @@ export function ApiSettingsModal({
               onChange={(e) =>
                 setProvider(e.target.value as ApiKeysConfig["provider"])
               }
-              className="w-full rounded-xl border border-white/15 bg-[#060709] px-3 py-2.5 text-sm text-white focus:border-[#c8ff3d] focus:outline-none"
+              className="min-h-[44px] w-full rounded-xl border border-[#1C1510]/15 bg-[#F6F0E6] px-3.5 py-2.5 text-sm text-[#1C1510] focus:border-[#B8863B] focus:bg-white focus:outline-none"
             >
               <option value="auto">
                 Auto (Env/Key LLM if available, else Adaptive Local)
@@ -94,7 +94,7 @@ export function ApiSettingsModal({
             <div>
               <label
                 htmlFor="api-key-input"
-                className="mb-1.5 block font-mono-tabular text-[11px] uppercase tracking-wider text-zinc-400"
+                className="mb-1.5 block font-mono-tabular text-[11px] font-semibold uppercase tracking-wider text-[#5A493C]"
               >
                 Optional API Key (In-Memory Only)
               </label>
@@ -108,29 +108,29 @@ export function ApiSettingsModal({
                     ? "sk-..."
                     : "AIza... (or leave blank for local adaptive)"
                 }
-                className="w-full rounded-xl border border-white/15 bg-[#060709] px-3 py-2.5 font-mono-tabular text-sm text-white placeholder:text-zinc-600 focus:border-[#c4b5fd] focus:outline-none"
+                className="min-h-[44px] w-full rounded-xl border border-[#1C1510]/15 bg-[#F6F0E6] px-3.5 py-2.5 font-mono-tabular text-sm text-[#1C1510] placeholder:text-[#8E7D6E] focus:border-[#B8863B] focus:bg-white focus:outline-none"
               />
             </div>
           )}
 
-          <div className="flex items-start gap-2 rounded-xl border border-[#c4b5fd]/25 bg-[#c4b5fd]/5 p-3 text-xs text-[#c4b5fd]">
-            <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0" />
+          <div className="flex items-start gap-2.5 rounded-xl border border-[#B8863B]/30 bg-[#F6F0E6] p-3 text-xs text-[#5A493C]">
+            <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#8B4425]" />
             <span>
               Resume text and API keys remain in session memory only.
             </span>
           </div>
 
-          <div className="flex justify-end gap-2 pt-2">
+          <div className="flex justify-end gap-2.5 pt-2">
             <button
               type="button"
               onClick={onClose}
-              className="cursor-pointer rounded-full border border-white/15 px-4 py-2 text-xs font-medium text-zinc-300 transition hover:bg-white/10"
+              className="min-h-[42px] cursor-pointer rounded-full border border-[#1C1510]/15 px-5 py-2 text-xs font-medium text-[#5A493C] transition hover:bg-[#EDE3D2] hover:text-[#1C1510]"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="cursor-pointer rounded-full bg-[#c8ff3d] px-5 py-2 font-mono-tabular text-xs font-semibold text-[#060709] transition hover:brightness-110"
+              className="min-h-[42px] cursor-pointer rounded-full bg-[#1C1510] px-5 py-2 font-mono-tabular text-xs font-semibold uppercase tracking-wider text-[#FAF4E8] transition hover:bg-[#31241B]"
             >
               APPLY ENGINE
             </button>

@@ -179,14 +179,14 @@ export default function HomePage() {
   };
 
   return (
-    <div className="relative flex min-h-dvh flex-col bg-[#060709] bg-pixel-grid">
-      {/* Subtle Lime & Lilac atmosphere behind WebGL Point Bust */}
+    <div className="relative flex min-h-dvh flex-col bg-[#F6F0E6] bg-parchment-grain text-[#1C1510]">
+      {/* Subtle warm sepia & antique gold atmospheric wash for inner stages */}
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 z-0 bg-[radial-gradient(circle_at_50%_40%,rgba(200,255,61,0.08),transparent_48%),radial-gradient(circle_at_75%_70%,rgba(196,181,253,0.10),transparent_52%)]"
+        className="pointer-events-none fixed inset-0 z-0 bg-[radial-gradient(circle_at_50%_20%,rgba(212,166,86,0.12),transparent_55%),radial-gradient(circle_at_80%_80%,rgba(139,68,37,0.06),transparent_55%)]"
       />
 
-      {/* Animated WebGL Acoustic Core & Particle Constellation */}
+      {/* Interactive 3D Sculpted Marble & Gold WebGL Bust */}
       <AcousticWebGLScene
         orbState={orbState}
         audioBandsRef={audioBandsRef}

@@ -44,9 +44,9 @@ interface InterviewRoomStageProps {
 }
 
 const ORB_STATUS_LABELS: Record<AcousticOrbState, string> = {
-  idle: "POINT BUST READY // PRESS SPEAK",
-  ai_speaking: "AI SPEAKING // LILAC WAVE ACTIVE",
-  listening: "LISTENING // LIME VOCAL RESONANCE",
+  idle: "SCULPTED ORACLE READY // PRESS SPEAK",
+  ai_speaking: "AI SPEAKING // ANTIQUE GOLD RESONANCE",
+  listening: "LISTENING // SIENNA VOCAL CAPTURE",
   analyzing: "EVALUATING SPEECH & DEPTH...",
   completed: "SESSION COMPLETE",
 };
@@ -114,23 +114,23 @@ export function InterviewRoomStage({
   };
 
   return (
-    <main className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col gap-4 px-4 py-4 sm:px-6 lg:py-6">
+    <main className="relative z-30 mx-auto flex w-full max-w-7xl flex-1 flex-col gap-5 px-4 pb-10 pt-22 sm:px-6 lg:pt-24">
       {/* Top 10-Question Budget Progress Rail */}
       <section
         aria-label="10-Question Interview Budget"
-        className="rounded-3xl border border-white/12 bg-[#0a0c10]/75 px-4 py-3.5 backdrop-blur-2xl"
+        className="rounded-3xl border border-[#1C1510]/12 bg-[#FAF6EE]/92 px-5 py-4 shadow-[0_14px_38px_rgba(28,21,16,0.06)] backdrop-blur-xl"
       >
-        <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
-          <div className="flex items-center gap-2 text-zinc-300">
-            <span className="font-pixel text-sm font-bold text-white">
-              {profile.candidateName.toUpperCase()}
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div className="flex items-center gap-2.5">
+            <span className="font-editorial text-lg font-semibold tracking-wide text-[#1C1510]">
+              {profile.candidateName}
             </span>
-            <span className="text-zinc-600">{"//"}</span>
-            <span className="font-mono-tabular text-[11px] text-[#c8ff3d]">
+            <span className="text-[#B8863B]">{"//"}</span>
+            <span className="font-mono-tabular text-[11px] font-medium text-[#8B4425]">
               {profile.headlineRole}
             </span>
           </div>
-          <span className="font-mono-tabular text-[11px] text-[#c4b5fd]">
+          <span className="font-mono-tabular text-[10px] uppercase tracking-[0.18em] text-[#5A493C]">
             FOLLOW-UPS COUNT INSIDE THE {MAX_INTERVIEW_QUESTIONS}-QUESTION CAP
           </span>
         </div>
@@ -152,39 +152,39 @@ export function InterviewRoomStage({
             return (
               <div
                 key={slotNum}
-                className={`flex flex-col justify-between rounded-xl border px-2 py-1.5 transition ${
+                className={`flex flex-col justify-between rounded-xl border px-2.5 py-2 transition ${
                   isCurrent
                     ? kind === "FOLLOW_UP"
-                      ? "border-[#c4b5fd]/80 bg-[#c4b5fd]/20 shadow-[0_0_20px_rgba(196,181,253,0.28)]"
-                      : "border-[#c8ff3d]/80 bg-[#c8ff3d]/15 shadow-[0_0_20px_rgba(200,255,61,0.25)]"
+                      ? "border-[#8B4425] bg-[#8B4425]/10 shadow-[0_4px_16px_rgba(139,68,37,0.18)]"
+                      : "border-[#B8863B] bg-[#B8863B]/15 shadow-[0_4px_16px_rgba(184,134,59,0.2)]"
                     : doneTurn
                       ? doneTurn.question.kind === "FOLLOW_UP"
-                        ? "border-[#c4b5fd]/35 bg-[#c4b5fd]/10"
-                        : "border-[#c8ff3d]/30 bg-[#c8ff3d]/5"
-                      : "border-white/10 bg-[#060709]/50 opacity-50"
+                        ? "border-[#4A5C66]/35 bg-[#4A5C66]/10"
+                        : "border-[#B8863B]/35 bg-[#EDE3D2]/80"
+                      : "border-[#1C1510]/10 bg-[#F6F0E6]/60 opacity-60"
                 }`}
               >
                 <div className="flex items-center justify-between font-mono-tabular text-[11px]">
                   <span
                     className={
                       isCurrent
-                        ? "font-bold text-white"
+                        ? "font-bold text-[#1C1510]"
                         : doneTurn
-                          ? "text-zinc-200"
-                          : "text-zinc-500"
+                          ? "font-semibold text-[#1C1510]"
+                          : "text-[#756355]"
                     }
                   >
                     {String(slotNum).padStart(2, "0")}
                   </span>
                   {doneTurn ? (
-                    <span className="text-[10px] font-bold text-[#c8ff3d]">
+                    <span className="text-[10px] font-bold text-[#8B4425]">
                       {doneTurn.evaluation.overallScore}
                     </span>
                   ) : isCurrent ? (
-                    <span className="h-1.5 w-1.5 rounded-[1px] bg-[#c8ff3d] animate-pulse" />
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#8B4425] animate-pulse" />
                   ) : null}
                 </div>
-                <div className="mt-0.5 truncate font-mono-tabular text-[9px] uppercase tracking-wider text-zinc-400">
+                <div className="mt-0.5 truncate font-mono-tabular text-[9px] uppercase tracking-wider text-[#5A493C]">
                   {kind === "FOLLOW_UP"
                     ? `↳ Q${parentIdx ?? slotNum - 1}`
                     : kind === "CORE"
@@ -197,42 +197,42 @@ export function InterviewRoomStage({
         </div>
       </section>
 
-      {/* Main Split Stage leaving central viewport clear for the Sculpted 3D Point Bust */}
+      {/* Main Split Stage leaving upper-center clear for the Marble WebGL Bust */}
       <div className="grid flex-1 items-end gap-5 lg:grid-cols-12">
-        {/* Left: Point-Bust Readout + Question Card */}
+        {/* Left: Sculpted Bust Readout + Question Card */}
         <div className="flex flex-col justify-between gap-4 lg:col-span-6">
-          <div className="flex min-h-[195px] flex-col items-center justify-end pb-2 sm:min-h-[245px]">
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#060709]/80 px-4 py-1.5 font-mono-tabular text-[11px] font-medium text-zinc-200 backdrop-blur-xl">
+          <div className="flex min-h-[190px] flex-col items-center justify-end pb-2 sm:min-h-[240px]">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#1C1510]/15 bg-[#FAF6EE]/92 px-4 py-1.5 font-mono-tabular text-[11px] font-medium text-[#1C1510] shadow-sm backdrop-blur-xl">
               <span
-                className={`h-2 w-2 rounded-[2px] ${
+                className={`h-2 w-2 rounded-full ${
                   orbState === "listening"
-                    ? "bg-[#c8ff3d] animate-pulse"
+                    ? "bg-[#8B4425] animate-pulse"
                     : orbState === "ai_speaking"
-                      ? "bg-[#c4b5fd] animate-pulse"
+                      ? "bg-[#B8863B] animate-pulse"
                       : orbState === "analyzing"
-                        ? "bg-amber-300 animate-pulse"
-                        : "bg-zinc-400"
+                        ? "bg-[#4A5C66] animate-pulse"
+                        : "bg-[#756355]"
                 }`}
               />
               <span>{ORB_STATUS_LABELS[orbState]}</span>
             </div>
           </div>
 
-          <div className="rounded-3xl border border-white/15 bg-[#0a0c10]/85 p-5 shadow-2xl backdrop-blur-2xl sm:p-6">
+          <div className="rounded-3xl border border-[#1C1510]/14 bg-[#FAF6EE]/95 p-5 shadow-[0_20px_50px_rgba(28,21,16,0.09)] backdrop-blur-xl sm:p-6">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="rounded-full border border-white/15 bg-white/5 px-3 py-1 font-pixel text-xs font-bold text-white">
+                <span className="rounded-full border border-[#1C1510]/15 bg-[#F6F0E6] px-3 py-1 font-mono-tabular text-xs font-bold text-[#1C1510]">
                   Q{String(currentQuestion.index).padStart(2, "0")} /{" "}
                   {MAX_INTERVIEW_QUESTIONS}
                 </span>
 
                 {currentQuestion.kind === "FOLLOW_UP" ? (
-                  <span className="inline-flex items-center gap-1 rounded-full border border-[#c4b5fd]/45 bg-[#c4b5fd]/15 px-3 py-1 font-mono-tabular text-[11px] font-semibold text-[#c4b5fd]">
+                  <span className="inline-flex items-center gap-1 rounded-full border border-[#4A5C66]/40 bg-[#4A5C66]/10 px-3 py-1 font-mono-tabular text-[11px] font-semibold text-[#3B4C56]">
                     <CornerDownRight className="h-3.5 w-3.5" />
                     FOLLOW-UP TO Q{currentQuestion.parentIndex} (IN-BUDGET)
                   </span>
                 ) : (
-                  <span className="inline-flex items-center gap-1 rounded-full border border-[#c8ff3d]/40 bg-[#c8ff3d]/10 px-3 py-1 font-mono-tabular text-[11px] font-semibold text-[#c8ff3d]">
+                  <span className="inline-flex items-center gap-1 rounded-full border border-[#B8863B]/45 bg-[#B8863B]/12 px-3 py-1 font-mono-tabular text-[11px] font-semibold text-[#8B4425]">
                     <Sparkles className="h-3.5 w-3.5" />
                     CORE RESUME PROBE
                   </span>
@@ -243,32 +243,32 @@ export function InterviewRoomStage({
                 type="button"
                 onClick={onReplayQuestion}
                 aria-label="Read question aloud"
-                className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1 font-mono-tabular text-[11px] text-zinc-300 transition hover:border-[#c4b5fd]/60 hover:text-white"
+                className="inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-full border border-[#1C1510]/15 bg-[#F6F0E6] px-3.5 py-1.5 font-mono-tabular text-[11px] font-medium text-[#1C1510] transition hover:border-[#B8863B] hover:bg-[#EDE3D2]"
               >
                 <Volume2
                   className={`h-3.5 w-3.5 ${
-                    isAiSpeaking ? "text-[#c4b5fd]" : "text-[#c8ff3d]"
+                    isAiSpeaking ? "text-[#B8863B]" : "text-[#8B4425]"
                   }`}
                 />
                 <span>{isAiSpeaking ? "SPEAKING" : "REPLAY"}</span>
               </button>
             </div>
 
-            <div className="mt-3 flex flex-wrap items-center gap-2 font-mono-tabular text-[11px]">
-              <span className="rounded-md border border-white/10 bg-[#060709] px-2.5 py-0.5 text-zinc-300">
+            <div className="mt-3.5 flex flex-wrap items-center gap-2 font-mono-tabular text-[11px]">
+              <span className="rounded-md border border-[#1C1510]/12 bg-[#F6F0E6] px-2.5 py-1 text-[#5A493C]">
                 TOPIC: {currentQuestion.topic}
               </span>
-              <span className="rounded-md border border-[#c8ff3d]/25 bg-[#c8ff3d]/5 px-2.5 py-0.5 text-[#c8ff3d]">
+              <span className="rounded-md border border-[#B8863B]/35 bg-[#B8863B]/10 px-2.5 py-1 text-[#7B4B20]">
                 ANCHOR: {currentQuestion.resumeAnchor}
               </span>
             </div>
 
-            <h2 className="mt-4 text-lg font-medium leading-relaxed text-white sm:text-xl">
+            <h2 className="mt-4 font-editorial text-2xl font-semibold leading-snug text-[#1C1510] sm:text-[1.65rem]">
               {currentQuestion.prompt}
             </h2>
 
-            <p className="mt-3 text-xs text-zinc-400">
-              <span className="font-mono-tabular text-[11px] uppercase tracking-wider text-[#c4b5fd]">
+            <p className="mt-3 border-t border-[#1C1510]/10 pt-3 text-xs text-[#5A493C]">
+              <span className="font-mono-tabular text-[11px] font-semibold uppercase tracking-wider text-[#8B4425]">
                 Judging Focus:
               </span>{" "}
               {currentQuestion.evaluationFocus}
@@ -279,44 +279,44 @@ export function InterviewRoomStage({
         {/* Right: Speech Telemetry & Live Voice Console */}
         <div className="flex flex-col gap-4 lg:col-span-6">
           {lastTurn && (
-            <div className="rounded-2xl border border-[#c8ff3d]/30 bg-[#0a0c10]/85 p-4 backdrop-blur-xl">
+            <div className="rounded-2xl border border-[#B8863B]/40 bg-[#FAF6EE]/95 p-4 shadow-sm backdrop-blur-xl">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-center gap-2 font-mono-tabular text-xs font-semibold text-[#c8ff3d]">
+                <div className="flex items-center gap-2 font-mono-tabular text-xs font-semibold text-[#8B4425]">
                   <CheckCircle2 className="h-4 w-4" />
                   <span>Q{lastTurn.question.index} SPEECH ASSESSED</span>
                 </div>
                 <div className="flex items-center gap-1.5 font-mono-tabular text-[11px]">
-                  <span className="rounded-full bg-white/10 px-2.5 py-0.5 text-white">
+                  <span className="rounded-full bg-[#1C1510] px-2.5 py-0.5 font-semibold text-[#FAF4E8]">
                     {lastTurn.evaluation.overallScore}/100
                   </span>
-                  <span className="rounded-full bg-[#c8ff3d]/15 px-2.5 py-0.5 text-[#c8ff3d]">
+                  <span className="rounded-full border border-[#B8863B]/40 bg-[#B8863B]/15 px-2.5 py-0.5 font-medium text-[#1C1510]">
                     SPEECH {lastTurn.evaluation.speechDelivery}
                   </span>
-                  <span className="rounded-full bg-[#c4b5fd]/15 px-2.5 py-0.5 text-[#c4b5fd]">
+                  <span className="rounded-full border border-[#4A5C66]/35 bg-[#4A5C66]/10 px-2.5 py-0.5 font-medium text-[#3B4C56]">
                     DEPTH {lastTurn.evaluation.technicalDepth}
                   </span>
                 </div>
               </div>
-              <p className="mt-2 text-xs leading-relaxed text-zinc-300">
+              <p className="mt-2 text-xs leading-relaxed text-[#5A493C]">
                 {lastTurn.evaluation.speechFeedback}
               </p>
               {currentQuestion.kind === "FOLLOW_UP" &&
                 lastTurn.evaluation.followUpTriggerReason && (
-                  <p className="mt-1.5 font-mono-tabular text-[11px] text-[#c4b5fd]">
+                  <p className="mt-1.5 font-mono-tabular text-[11px] text-[#4A5C66]">
                     BRANCH REASON: {lastTurn.evaluation.followUpTriggerReason}
                   </p>
                 )}
             </div>
           )}
 
-          <div className="rounded-3xl border border-white/15 bg-[#0a0c10]/85 p-5 shadow-2xl backdrop-blur-2xl sm:p-6">
+          <div className="rounded-3xl border border-[#1C1510]/14 bg-[#FAF6EE]/95 p-5 shadow-[0_20px_50px_rgba(28,21,16,0.09)] backdrop-blur-xl sm:p-6">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2.5">
-                <span className="font-pixel text-base font-bold text-white">
-                  SPOKEN RESPONSE
+                <span className="font-editorial text-2xl font-semibold text-[#1C1510]">
+                  Spoken Response
                 </span>
                 {isListening && (
-                  <span className="rounded-full border border-[#c8ff3d]/40 bg-[#c8ff3d]/15 px-2.5 py-0.5 font-mono-tabular text-[11px] font-semibold text-[#c8ff3d]">
+                  <span className="rounded-full border border-[#8B4425]/45 bg-[#8B4425]/12 px-2.5 py-0.5 font-mono-tabular text-[11px] font-semibold text-[#8B4425]">
                     REC &bull; {formatTimer(elapsedSeconds)}
                   </span>
                 )}
@@ -325,15 +325,15 @@ export function InterviewRoomStage({
               <button
                 type="button"
                 onClick={() => setFallbackMode((v) => !v)}
-                className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1 font-mono-tabular text-[11px] text-zinc-300 transition hover:border-[#c4b5fd]/50 hover:text-white"
+                className="inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-full border border-[#1C1510]/15 bg-[#F6F0E6] px-3.5 py-1.5 font-mono-tabular text-[11px] font-medium text-[#1C1510] transition hover:border-[#B8863B] hover:bg-[#EDE3D2]"
               >
-                <Keyboard className="h-3.5 w-3.5" />
+                <Keyboard className="h-3.5 w-3.5 text-[#8B4425]" />
                 <span>{fallbackMode ? "VOICE MIC" : "TEXT FALLBACK"}</span>
               </button>
             </div>
 
             {/* Live Acoustic Spectrum + Telemetry */}
-            <div className="mt-3.5 rounded-2xl border border-white/10 bg-[#060709]/85 p-3.5">
+            <div className="mt-3.5 rounded-2xl border border-[#1C1510]/10 bg-[#F6F0E6] p-3.5">
               <div className="flex h-12 items-end justify-between gap-1">
                 {waveformBars.map((bar, idx) => (
                   <div
@@ -341,9 +341,9 @@ export function InterviewRoomStage({
                     className={`w-full rounded-[2px] transition-all duration-100 ${
                       isListening
                         ? idx % 2 === 0
-                          ? "bg-[#c8ff3d]"
-                          : "bg-[#c4b5fd]"
-                        : "bg-zinc-800"
+                          ? "bg-[#8B4425]"
+                          : "bg-[#B8863B]"
+                        : "bg-[#D9CEBE]"
                     }`}
                     style={{
                       height: `${Math.round(Math.max(10, bar * 100))}%`,
@@ -352,22 +352,22 @@ export function InterviewRoomStage({
                 ))}
               </div>
 
-              <div className="mt-3 grid grid-cols-3 gap-2 border-t border-white/10 pt-2.5 font-mono-tabular text-[11px]">
+              <div className="mt-3 grid grid-cols-3 gap-2 border-t border-[#1C1510]/10 pt-2.5 font-mono-tabular text-[11px]">
                 <div>
-                  <span className="block text-zinc-500">DURATION</span>
-                  <span className="font-semibold text-zinc-100">
+                  <span className="block text-[#756355]">DURATION</span>
+                  <span className="font-semibold text-[#1C1510]">
                     {formatTimer(elapsedSeconds)}
                   </span>
                 </div>
                 <div>
-                  <span className="block text-zinc-500">WORDS</span>
-                  <span className="font-semibold text-zinc-100">
+                  <span className="block text-[#756355]">WORDS</span>
+                  <span className="font-semibold text-[#1C1510]">
                     {liveWordCount}
                   </span>
                 </div>
                 <div>
-                  <span className="block text-zinc-500">LIVE PACE</span>
-                  <span className="font-semibold text-[#c8ff3d]">
+                  <span className="block text-[#756355]">LIVE PACE</span>
+                  <span className="font-semibold text-[#8B4425]">
                     {liveWpm > 0 ? `${liveWpm} WPM` : "-- WPM"}
                   </span>
                 </div>
@@ -377,9 +377,9 @@ export function InterviewRoomStage({
             {(micError || !speechSupported) && (
               <div
                 role="alert"
-                className="mt-3 flex items-start gap-2 rounded-xl border border-amber-400/30 bg-amber-500/10 p-3 text-xs text-amber-200"
+                className="mt-3 flex items-start gap-2 rounded-xl border border-amber-700/25 bg-amber-50 p-3 text-xs text-amber-950"
               >
-                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
+                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" />
                 <span>
                   {micError ||
                     "Speech Recognition API is unavailable in this browser. Use TEXT FALLBACK above or open in Chrome/Edge."}
@@ -394,21 +394,21 @@ export function InterviewRoomStage({
                   value={finalTranscript}
                   onChange={(e) => onSetFinalTranscript(e.target.value)}
                   placeholder="Type or edit your spoken response..."
-                  className="w-full resize-y rounded-2xl border border-white/15 bg-[#060709]/85 px-3.5 py-3 text-sm leading-relaxed text-zinc-100 placeholder:text-zinc-600 focus:border-[#c8ff3d] focus:outline-none"
+                  className="w-full resize-y rounded-2xl border border-[#1C1510]/15 bg-[#F6F0E6]/70 px-3.5 py-3 text-sm leading-relaxed text-[#1C1510] placeholder:text-[#8E7D6E] focus:border-[#B8863B] focus:bg-white focus:outline-none"
                 />
               ) : (
-                <div className="min-h-[126px] max-h-[190px] overflow-y-auto rounded-2xl border border-white/10 bg-[#060709]/75 p-3.5 text-sm leading-relaxed">
+                <div className="min-h-[126px] max-h-[190px] overflow-y-auto rounded-2xl border border-[#1C1510]/10 bg-[#F6F0E6]/70 p-3.5 text-sm leading-relaxed">
                   {combinedTranscript ? (
-                    <p className="text-zinc-100">
+                    <p className="text-[#1C1510]">
                       {finalTranscript}{" "}
                       {interimTranscript && (
-                        <span className="italic text-[#c4b5fd]">
+                        <span className="italic text-[#8B4425]">
                           {interimTranscript}
                         </span>
                       )}
                     </p>
                   ) : (
-                    <p className="text-zinc-500">
+                    <p className="text-[#756355]">
                       {isListening
                         ? "Listening... speak clearly about architecture, bottlenecks, and trade-offs."
                         : 'Click "START SPEAKING" to answer aloud. Your pace, filler words, pauses, and technical depth are scored automatically.'}
@@ -421,7 +421,7 @@ export function InterviewRoomStage({
             {submitError && (
               <p
                 role="alert"
-                className="mt-3 rounded-xl border border-rose-400/30 bg-rose-500/10 px-3 py-2 text-xs text-rose-200"
+                className="mt-3 rounded-xl border border-rose-700/25 bg-rose-50 px-3 py-2 text-xs text-rose-900"
               >
                 {submitError}
               </p>
@@ -433,9 +433,9 @@ export function InterviewRoomStage({
                   type="button"
                   disabled={isSubmitting}
                   onClick={() => void onStartListening()}
-                  className="flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-full border border-[#c8ff3d]/50 bg-[#c8ff3d]/15 px-4 py-3.5 font-mono-tabular text-xs font-bold uppercase tracking-wider text-[#c8ff3d] transition hover:bg-[#c8ff3d]/25 disabled:opacity-50"
+                  className="flex min-h-[46px] flex-1 cursor-pointer items-center justify-center gap-2 rounded-full border border-[#B8863B] bg-[#F6F0E6] px-4 py-3 font-mono-tabular text-xs font-semibold uppercase tracking-wider text-[#1C1510] transition hover:bg-[#EDE3D2] disabled:opacity-50"
                 >
-                  <Mic className="h-4 w-4" />
+                  <Mic className="h-4 w-4 text-[#8B4425]" />
                   <span>
                     {combinedTranscript ? "RESUME SPEAKING" : "START SPEAKING"}
                   </span>
@@ -444,9 +444,9 @@ export function InterviewRoomStage({
                 <button
                   type="button"
                   onClick={onStopListening}
-                  className="flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-full border border-rose-400/60 bg-rose-500/20 px-4 py-3.5 font-mono-tabular text-xs font-bold uppercase tracking-wider text-rose-200 transition hover:bg-rose-500/30"
+                  className="flex min-h-[46px] flex-1 cursor-pointer items-center justify-center gap-2 rounded-full border border-[#8B4425] bg-[#8B4425]/15 px-4 py-3 font-mono-tabular text-xs font-semibold uppercase tracking-wider text-[#8B4425] transition hover:bg-[#8B4425]/25"
                 >
-                  <Square className="h-3.5 w-3.5 fill-rose-300 text-rose-300" />
+                  <Square className="h-3.5 w-3.5 fill-[#8B4425] text-[#8B4425]" />
                   <span>PAUSE MIC</span>
                 </button>
               )}
@@ -455,11 +455,11 @@ export function InterviewRoomStage({
                 type="button"
                 disabled={isSubmitting || combinedTranscript.trim().length < 5}
                 onClick={() => void handleFinishAndSubmit()}
-                className="flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#c8ff3d] to-[#c4b5fd] px-5 py-3.5 font-mono-tabular text-xs font-bold uppercase tracking-wider text-[#060709] shadow-[0_8px_30px_rgba(200,255,61,0.22)] transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40"
+                className="flex min-h-[46px] flex-1 cursor-pointer items-center justify-center gap-2 rounded-full border border-[#B8863B]/60 bg-[#1C1510] px-5 py-3 font-mono-tabular text-xs font-semibold uppercase tracking-wider text-[#FAF4E8] shadow-[0_10px_28px_rgba(28,21,16,0.2)] transition hover:bg-[#31241B] disabled:cursor-not-allowed disabled:opacity-40"
               >
                 {isSubmitting ? (
                   <>
-                    <Loader2 className="h-4 w-4 animate-spin" />
+                    <Loader2 className="h-4 w-4 animate-spin text-[#D4A656]" />
                     <span>
                       {currentQuestion.index === MAX_INTERVIEW_QUESTIONS
                         ? "FINALIZING..."
@@ -468,7 +468,7 @@ export function InterviewRoomStage({
                   </>
                 ) : (
                   <>
-                    <Send className="h-3.5 w-3.5" />
+                    <Send className="h-3.5 w-3.5 text-[#D4A656]" />
                     <span>
                       {currentQuestion.index === MAX_INTERVIEW_QUESTIONS
                         ? "FINISH Q10 & REPORT"

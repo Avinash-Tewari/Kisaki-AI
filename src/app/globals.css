@@ -1,53 +1,110 @@
 @import "tailwindcss";
 
 :root {
-  --bg-obsidian: #060709;
-  --surface-glass: rgba(12, 14, 19, 0.72);
-  --border-subtle: rgba(255, 255, 255, 0.1);
-  --accent-lime: #c8ff3d;
-  --accent-lilac: #c4b5fd;
+  --bg-parchment: #f6f0e6;
+  --bg-parchment-deep: #ece2d1;
+  --surface-vellum: rgba(250, 246, 238, 0.9);
+  --surface-vellum-solid: #faf6ee;
+  --ink-espresso: #1c1510;
+  --ink-umber: #5a493c;
+  --ink-muted: #756355;
+  --accent-gold: #b8863b;
+  --accent-gold-bright: #d4a656;
+  --accent-sienna: #8b4425;
+  --accent-fresco: #4a5c66;
+  --hero-ivory: #f8f2e7;
+  --border-vellum: rgba(28, 21, 16, 0.14);
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 html,
 body {
-  background-color: #060709;
-  color: #f4f4f5;
+  background-color: var(--bg-parchment);
+  color: var(--ink-espresso);
   overflow-x: hidden;
 }
 
-.font-pixel {
-  font-family: var(--font-pixel), system-ui, sans-serif;
-}
-
+.font-editorial,
 .font-display {
-  font-family: var(--font-pixel), var(--font-sans), system-ui, sans-serif;
+  font-family: var(--font-serif), "Cormorant Garamond", Georgia, serif;
 }
 
 .font-mono-tabular {
-  font-family: var(--font-mono), monospace;
+  font-family: var(--font-mono), ui-monospace, monospace;
   font-variant-numeric: tabular-nums;
 }
 
-/* Subtle architectural dot grid matching Point Bust obsidian frame */
-.bg-pixel-grid {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
-  background-size: 24px 24px;
+/* Subtle museum parchment grid / architectural watermark */
+.bg-parchment-grain {
+  background-image:
+    radial-gradient(rgba(28, 21, 16, 0.045) 1px, transparent 1px),
+    radial-gradient(rgba(184, 134, 59, 0.04) 1px, transparent 1px);
+  background-size: 32px 32px;
+  background-position: 0 0, 16px 16px;
+}
+
+/* Atmospheric foreground clouds drifting gently across the fresco hero */
+@keyframes cloudDriftSlow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(2%, -8px, 0) scale(1.03);
+  }
+}
+
+@keyframes cloudDriftReverse {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1.02);
+  }
+  50% {
+    transform: translate3d(-2.5%, 6px, 0) scale(1);
+  }
+}
+
+.animate-cloud-slow {
+  animation: cloudDriftSlow 18s ease-in-out infinite;
+}
+
+.animate-cloud-reverse {
+  animation: cloudDriftReverse 22s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-cloud-slow,
+  .animate-cloud-reverse {
+    animation: none;
+  }
+}
+
+/* Accessible focus ring across all interactive elements */
+:where(button, a, input, textarea, select, [role="button"]):focus-visible {
+  outline: 2px solid var(--accent-gold);
+  outline-offset: 2px;
 }
 
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
 }
 
 ::-webkit-scrollbar-track {
-  background: rgba(10, 12, 16, 0.6);
+  background: rgba(236, 226, 209, 0.65);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(196, 181, 253, 0.25);
+  background: rgba(139, 68, 37, 0.35);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(200, 255, 61, 0.5);
+  background: rgba(184, 134, 59, 0.65);
 }
