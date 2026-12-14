@@ -13,6 +13,13 @@ export type QuestionKind = "CORE" | "FOLLOW_UP";
 
 export type EngineProvider = "gemini" | "openai" | "local-adaptive";
 
+export type SeniorityLevel =
+  | "Junior"
+  | "Mid-Level"
+  | "Senior"
+  | "Staff / Principal"
+  | "Lead / Architect";
+
 export interface ResumeProject {
   title: string;
   summary: string;
@@ -23,7 +30,7 @@ export interface ResumeProject {
 export interface ResumeProfile {
   candidateName: string;
   headlineRole: string;
-  seniority: "Mid-Level" | "Senior" | "Staff / Principal" | "Lead / Architect";
+  seniority: SeniorityLevel;
   yearsOfExperience: number;
   skills: string[];
   domains: string[];

@@ -1,4 +1,4 @@
-import type { SpeechTelemetry } from "@/types/interview";
+import type { SeniorityLevel, SpeechTelemetry } from "@/types/interview";
 
 const FILLER_PHRASES = [
   "you know",
@@ -130,7 +130,10 @@ export function analyzeSpeechTelemetry(
   };
 }
 
-export function buildSpeechFeedbackNote(t: SpeechTelemetry): string {
+export function buildSpeechFeedbackNote(
+  t: SpeechTelemetry,
+  seniority?: SeniorityLevel
+): string {
   const notes: string[] = [];
 
   if (!t.isVoiceInput) {
@@ -160,9 +163,19 @@ export function buildSpeechFeedbackNote(t: SpeechTelemetry): string {
   }
 
   if (t.wordCount < 35) {
-    notes.push(
-      "Response was quite brief; senior-level questions benefit from explicit trade-offs and concrete outcomes."
-    );
+    if (seniority === "Junior") {
+      notes.push(
+        "Response was quite brief; try walking through a concrete step-by-step example and how you handled edge cases."
+      );
+    } else if (seniority === "Mid-Level") {
+      notes.push(
+        "Response was quite brief; elaborate on the implementation details, trade-offs, and outcome."
+      );
+    } else {
+      notes.push(
+        "Response was quite brief; senior-level answers benefit from explicit architectural trade-offs and concrete outcomes."
+      );
+    }
   }
 
   return notes.join(" ");
