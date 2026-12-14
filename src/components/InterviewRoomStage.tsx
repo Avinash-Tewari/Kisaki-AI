@@ -121,13 +121,16 @@ export function InterviewRoomStage({
         className="rounded-3xl border border-[#1C1510]/12 bg-[#FAF6EE]/92 px-5 py-4 shadow-[0_14px_38px_rgba(28,21,16,0.06)] backdrop-blur-xl"
       >
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs">
-          <div className="flex items-center gap-2.5">
+          <div className="flex flex-wrap items-center gap-2.5">
             <span className="font-editorial text-lg font-semibold tracking-wide text-[#1C1510]">
               {profile.candidateName}
             </span>
             <span className="text-[#B8863B]">{"//"}</span>
             <span className="font-mono-tabular text-[11px] font-medium text-[#8B4425]">
               {profile.headlineRole}
+            </span>
+            <span className="rounded-full border border-[#B8863B]/45 bg-[#B8863B]/12 px-2.5 py-0.5 font-mono-tabular text-[10px] font-semibold uppercase tracking-wider text-[#1C1510]">
+              {profile.seniority} &bull; {profile.yearsOfExperience} YRS
             </span>
           </div>
           <span className="font-mono-tabular text-[10px] uppercase tracking-[0.18em] text-[#5A493C]">
